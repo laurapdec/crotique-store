@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFF5ED;
+  --foreground: #3D1F0B;
+  --accent-orange: #E8722A;
+  --accent-burnt: #C85A1F;
+  --accent-deep: #3D1F0B;
+  --accent-cream: #F5E6D0;
+  --accent-terracotta: #CD6839;
+  --accent-peach: #FDDCB5;
+  --accent-pink: #D4687E;
+  --accent-warm: #A0522D;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-orange: var(--accent-orange);
+  --color-burnt: var(--accent-burnt);
+  --color-deep: var(--accent-deep);
+  --color-cream: var(--accent-cream);
+  --color-terracotta: var(--accent-terracotta);
+  --color-peach: var(--accent-peach);
+  --color-pink: var(--accent-pink);
+  --color-warm: var(--accent-warm);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.hero-pattern {
+  background-image: radial-gradient(circle at 20% 50%, rgba(232, 114, 42, 0.06) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(244, 184, 193, 0.06) 0%, transparent 50%),
+                    radial-gradient(circle at 60% 80%, rgba(205, 104, 57, 0.05) 0%, transparent 50%);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

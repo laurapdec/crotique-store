@@ -50,8 +50,8 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Granny Square Hoodie",
-    description: "Patchwork crochet hoodie against terracotta walls",
+    title: "Granny Square Shirt",
+    description: "Patchwork crochet shirt against terracotta walls",
     images: [
       "/p_DJCEUleIiRP(0).jpg",
       "/p_DJCEUleIiRP(4).jpg",

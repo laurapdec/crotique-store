@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Nav from "./components/Nav";
 import YarnDivider from "./components/CrochetNeedle";
 import Reels from "./components/Reels";
 import HighlightsGrid from "./components/HighlightsGrid";
@@ -9,60 +10,7 @@ import { HIGHLIGHTS, HEY_LAUGH, VIDEOS } from "./data/collections";
 export default function Home() {
   return (
     <div className="flex flex-col flex-1">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-orange/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-2">
-              <span className="text-2xl">🧶</span>
-              <span className="text-xl font-bold text-orange tracking-tight">
-                Crotique Store
-              </span>
-            </div>
-            <div className="hidden sm:flex items-center gap-8 text-sm font-medium text-foreground/85">
-              <Link
-                href="/collections"
-                className="hover:text-orange transition-colors"
-              >
-                Collections
-              </Link>
-              <a
-                href="#how-it-works"
-                className="hover:text-orange transition-colors"
-              >
-                How It Works
-              </a>
-              <a href="#about" className="hover:text-orange transition-colors">
-                About
-              </a>
-              <a
-                href="https://www.instagram.com/crotiqueng/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-orange text-deep px-4 py-2 rounded-full hover:bg-burnt hover:text-cream transition-colors"
-              >
-                Shop Now
-              </a>
-            </div>
-            <div className="flex sm:hidden items-center gap-3">
-              <Link
-                href="/collections"
-                className="text-sm font-medium text-foreground/80"
-              >
-                Collections
-              </Link>
-              <a
-                href="https://www.instagram.com/crotiqueng/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-orange text-deep px-4 py-2 rounded-full text-sm font-medium hover:bg-burnt hover:text-cream transition-colors"
-              >
-                Shop Now
-              </a>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <Nav />
 
       {/* Hero Section */}
       <section className="hero-pattern relative overflow-hidden">
@@ -138,8 +86,8 @@ export default function Home() {
               <div className="space-y-3 pt-8">
                 <div className="relative aspect-square rounded-2xl overflow-hidden">
                   <Image
-                    src="/p_DQmj8jAjKki(0).jpg"
-                    alt="Brown crochet set with orange trim"
+                    src="/p_DJCEUleIiRP(0).jpg"
+                    alt="Black and white shirt with brown details"
                     fill
                     className="object-cover"
                   />
@@ -226,42 +174,6 @@ export default function Home() {
 
       <YarnDivider />
 
-      {/* How It Works */}
-      <section id="how-it-works" className="py-20 sm:py-28 bg-peach/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-orange">
-              How to Order
-            </h2>
-            <p className="mt-4 text-lg text-foreground/80">
-              Getting your custom piece is easy
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
-            <StepCard
-              step="1"
-              title="Browse"
-              description="Explore our catalog here or on Instagram @ibkcrotiquestoreng"
-            />
-            <StepCard
-              step="2"
-              title="Send a DM"
-              description="Message the shop @crotiqueng with what you'd like"
-            />
-            <StepCard
-              step="3"
-              title="We Create"
-              description="Your piece is handcrafted with love in 10-30 days"
-            />
-            <StepCard
-              step="4"
-              title="Delivered"
-              description="Shipped from Nigeria to anywhere in the world"
-            />
-          </div>
-        </div>
-      </section>
-
       {/* About Section */}
       <section id="about" className="py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -301,6 +213,42 @@ export default function Home() {
                 <span>crotiqueng</span>
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="py-20 sm:py-28 bg-peach/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold text-orange">
+              How to Order
+            </h2>
+            <p className="mt-4 text-lg text-foreground/80">
+              Getting your custom piece is easy
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+            <StepCard
+              step="1"
+              title="Browse"
+              description="Explore our catalog here or on Instagram @ibkcrotiquestoreng"
+            />
+            <StepCard
+              step="2"
+              title="Send a DM"
+              description="Message the shop @crotiqueng with what you'd like"
+            />
+            <StepCard
+              step="3"
+              title="We Create"
+              description="Your piece is handcrafted with love in 10-30 days"
+            />
+            <StepCard
+              step="4"
+              title="Delivered"
+              description="Shipped from Nigeria to anywhere in the world"
+            />
           </div>
         </div>
       </section>
@@ -346,20 +294,17 @@ export default function Home() {
               <span className="text-xl font-bold">Crotique Store</span>
             </div>
             <div className="flex items-center gap-6 text-sm text-cream/60">
+              <Link href="/" className="hover:text-orange transition-colors">
+                Home
+              </Link>
               <Link
                 href="/collections"
                 className="hover:text-orange transition-colors"
               >
                 Collections
               </Link>
-              <a
-                href="#how-it-works"
-                className="hover:text-orange transition-colors"
-              >
-                How It Works
-              </a>
               <a href="#about" className="hover:text-orange transition-colors">
-                About
+                About Us
               </a>
             </div>
             <div className="flex items-center gap-4">

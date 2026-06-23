@@ -68,6 +68,12 @@ html {
   animation: fadeInUp 0.8s ease-out forwards;
 }
 
+@media (hover: hover) {
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+}
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;

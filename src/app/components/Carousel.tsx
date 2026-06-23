@@ -83,7 +83,7 @@ export default function Carousel({
           <div
             ref={scrollRef}
             onScroll={handleScroll}
-            className="flex gap-8 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 px-4"
+            className="flex gap-40 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 px-4"
           >
             {images.map((src, i) => (
               <div

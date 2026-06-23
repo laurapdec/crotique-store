@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Nav from "../components/Nav";
 import Gallery from "../components/Gallery";
 import Reels from "../components/Reels";
 import YarnDivider from "../components/CrochetNeedle";
@@ -14,54 +15,7 @@ export const metadata = {
 export default function CollectionsPage() {
   return (
     <div className="flex flex-col flex-1">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-orange/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="text-2xl">🧶</span>
-              <span className="text-xl font-bold text-orange tracking-tight">
-                Crotique Store
-              </span>
-            </Link>
-            <div className="hidden sm:flex items-center gap-8 text-sm font-medium text-foreground/85">
-              <Link href="/" className="hover:text-orange transition-colors">
-                Home
-              </Link>
-              <a href="#catalog" className="hover:text-orange transition-colors">
-                Catalog
-              </a>
-              <a href="#reels" className="hover:text-orange transition-colors">
-                Reels
-              </a>
-              <a
-                href="https://www.instagram.com/crotiqueng/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-orange text-white px-4 py-2 rounded-full hover:bg-burnt transition-colors"
-              >
-                Shop Now
-              </a>
-            </div>
-            <div className="flex sm:hidden items-center gap-3">
-              <Link
-                href="/"
-                className="text-sm font-medium text-foreground/80"
-              >
-                Home
-              </Link>
-              <a
-                href="https://www.instagram.com/crotiqueng/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-orange text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-burnt transition-colors"
-              >
-                Shop Now
-              </a>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <Nav />
 
       {/* Page header */}
       <section className="bg-orange text-white py-12 sm:py-16">

@@ -3,7 +3,8 @@ import Link from "next/link";
 import YarnDivider from "./components/CrochetNeedle";
 import Reels from "./components/Reels";
 import HighlightsGrid from "./components/HighlightsGrid";
-import { HIGHLIGHTS, VIDEOS } from "./data/collections";
+import Carousel from "./components/Carousel";
+import { HIGHLIGHTS, HEY_LAUGH, VIDEOS } from "./data/collections";
 
 export default function Home() {
   return (
@@ -38,7 +39,7 @@ export default function Home() {
                 href="https://www.instagram.com/crotiqueng/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-deep text-cream px-4 py-2 rounded-full hover:bg-burnt transition-colors"
+                className="bg-orange text-deep px-4 py-2 rounded-full hover:bg-burnt hover:text-cream transition-colors"
               >
                 Shop Now
               </a>
@@ -54,7 +55,7 @@ export default function Home() {
                 href="https://www.instagram.com/crotiqueng/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-deep text-cream px-4 py-2 rounded-full text-sm font-medium hover:bg-burnt transition-colors"
+                className="bg-orange text-deep px-4 py-2 rounded-full text-sm font-medium hover:bg-burnt hover:text-cream transition-colors"
               >
                 Shop Now
               </a>
@@ -82,7 +83,7 @@ export default function Home() {
               </h1>
               <p className="mt-6 text-lg text-foreground/85 max-w-xl leading-relaxed">
                 Handcrafted crochet wears, bags &amp; accessories celebrating
-                African heritage — every piece made uniquely for you, with love
+                African heritage. Every piece made uniquely for you, with love
                 and intention.
               </p>
               <div className="mt-4 flex flex-wrap gap-3 text-sm font-medium">
@@ -92,7 +93,7 @@ export default function Home() {
                 <span className="bg-pink/20 text-pink px-3 py-1 rounded-full">
                   Crochet Bags
                 </span>
-                <span className="bg-cream text-warm px-3 py-1 rounded-full">
+                <span className="bg-orange/15 text-orange px-3 py-1 rounded-full">
                   Custom Orders
                 </span>
               </div>
@@ -211,6 +212,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Hey Laugh Carousel */}
+      <Carousel
+        images={HEY_LAUGH.images}
+        title={HEY_LAUGH.title}
+        description={HEY_LAUGH.description}
+      />
+
       <YarnDivider />
 
       {/* Reels */}
@@ -262,7 +270,7 @@ export default function Home() {
               About Crotique Store
             </h2>
             <p className="mt-6 text-lg text-foreground/85 leading-relaxed">
-              Crotique Store is more than a brand — it&apos;s wearable art you
+              Crotique Store is more than a brand. It&apos;s wearable art you
               can take wherever you go. We create handcrafted crochet wears,
               bags, and accessories that honor African heritage while embracing
               modern fashion.
@@ -270,7 +278,7 @@ export default function Home() {
             <p className="mt-4 text-lg text-foreground/85 leading-relaxed">
               Based in Nigeria 🇳🇬 and shipping worldwide, every item is made
               with intention, care, and a deep love for the craft. Fashion
-              should tell a story — your story, our heritage, one stitch at a
+              should tell a story. Your story, our heritage, one stitch at a
               time.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row justify-center gap-6">

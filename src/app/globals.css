@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FFF5ED;
+  --background: #e7d1a6;
   --foreground: #3D1F0B;
   --accent-orange: #E8722A;
   --accent-burnt: #C85A1F;
@@ -9,7 +9,7 @@
   --accent-cream: #F5E6D0;
   --accent-terracotta: #CD6839;
   --accent-peach: #FDDCB5;
-  --accent-pink: #D4687E;
+  --accent-pink: #e67f95;
   --accent-warm: #A0522D;
 }
 

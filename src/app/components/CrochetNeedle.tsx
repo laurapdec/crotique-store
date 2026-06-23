@@ -62,7 +62,7 @@ export default function YarnDivider() {
             const y2 = i % 2 === 0 ? 12 : 36;
             return `C${cp1x},${y1} ${cp2x},${y2} ${x + 50},24`;
           }).join(" ")}`}
-          stroke="#F4B8C1"
+          stroke="#e67f95"
           strokeWidth="2"
           strokeLinecap="round"
           fill="none"

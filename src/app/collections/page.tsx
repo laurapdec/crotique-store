@@ -2,12 +2,13 @@ import Link from "next/link";
 import Gallery from "../components/Gallery";
 import Reels from "../components/Reels";
 import YarnDivider from "../components/CrochetNeedle";
-import { COLLECTIONS, VIDEOS } from "../data/collections";
+import Carousel from "../components/Carousel";
+import { COLLECTIONS, HEY_LAUGH, VIDEOS } from "../data/collections";
 
 export const metadata = {
   title: "Collections | Crotique Store",
   description:
-    "Browse all Crotique Store collections — handcrafted Afrocentric crochet wears, bags, and accessories.",
+    "Browse all Crotique Store collections. Handcrafted Afrocentric crochet wears, bags, and accessories.",
 };
 
 export default function CollectionsPage() {
@@ -67,11 +68,17 @@ export default function CollectionsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl sm:text-5xl font-bold">All Collections</h1>
           <p className="mt-4 text-lg text-white/70 max-w-2xl mx-auto">
-            Every piece we&apos;ve created — browse by collection or see
+            Every piece we&apos;ve created. Browse by collection or see
             everything at once
           </p>
         </div>
       </section>
+
+      <Carousel
+        images={HEY_LAUGH.images}
+        title={HEY_LAUGH.title}
+        description={HEY_LAUGH.description}
+      />
 
       <Gallery collections={COLLECTIONS} />
 

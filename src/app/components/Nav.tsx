@@ -28,7 +28,7 @@ export default function Nav() {
             >
               Collections
             </Link>
-            <a href="#about" className="hover:text-orange transition-colors">
+            <a href="/#about" className="hover:text-orange transition-colors">
               About Us
             </a>
             <a
@@ -96,7 +96,7 @@ export default function Nav() {
               Collections
             </Link>
             <a
-              href="#about"
+              href="/#about"
               onClick={() => setMenuOpen(false)}
               className="hover:text-orange transition-colors"
             >

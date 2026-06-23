@@ -5,6 +5,7 @@ import YarnDivider from "./components/CrochetNeedle";
 import Reels from "./components/Reels";
 import HighlightsGrid from "./components/HighlightsGrid";
 import Carousel from "./components/Carousel";
+import Footer from "./components/Footer";
 import { HIGHLIGHTS, HEY_LAUGH, VIDEOS } from "./data/collections";
 
 export default function Home() {
@@ -285,58 +286,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-deep text-cream py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-2">
-              <span className="text-2xl">🧶</span>
-              <span className="text-xl font-bold">Crotique Store</span>
-            </div>
-            <div className="flex items-center gap-6 text-sm text-cream/60">
-              <Link href="/" className="hover:text-orange transition-colors">
-                Home
-              </Link>
-              <Link
-                href="/collections"
-                className="hover:text-orange transition-colors"
-              >
-                Collections
-              </Link>
-              <a href="#about" className="hover:text-orange transition-colors">
-                About Us
-              </a>
-            </div>
-            <div className="flex items-center gap-4">
-              <a
-                href="https://instagram.com/ibkcrotiquestoreng"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-cream/60 hover:text-orange transition-colors"
-                aria-label="Instagram @ibkcrotiquestoreng"
-              >
-                <InstagramIcon />
-              </a>
-              <a
-                href="https://www.instagram.com/crotiqueng/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-cream/60 hover:text-orange transition-colors"
-                aria-label="Shop @crotiqueng"
-              >
-                <InstagramIcon />
-              </a>
-            </div>
-          </div>
-          <div className="mt-8 pt-8 border-t border-cream/10 text-center text-sm text-cream/40">
-            <p>
-              &copy; {new Date().getFullYear()} Crotique Store. All rights
-              reserved.
-            </p>
-            <p className="mt-1">Handcrafted with love in Nigeria 🇳🇬🧶</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -31,7 +31,7 @@ export default function YarnDivider() {
   }, []);
 
   // Hook stays within 0-1000 viewBox, matching the yarn path
-  const hookX = progress * 1000;
+  const hookX = progress * 2300;
 
   return (
     <div ref={ref} className="relative w-full h-10 sm:h-12 overflow-hidden">
@@ -69,9 +69,8 @@ export default function YarnDivider() {
           strokeDashoffset={2500 - progress * 2500 + 150}
         />
         {/* Crochet hook */}
-        <g transform={`translate(${hookX}, 24) scale(-1,1)`}>
-          <rect x="-18" y="-3" width="12" height="6" rx="2" fill="#E8722A" />
-          <line x1="-6" y1="0" x2="10" y2="0" stroke="#3D1F0B" strokeWidth="2.5" strokeLinecap="round" />
+        <g transform={`translate(${hookX + 15}, 24) scale(-1,1)`}>
+          <line x1="-16" y1="0" x2="10" y2="0" stroke="#3D1F0B" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M10,0 Q16,0 18,-4 Q19,-7 16,-8 Q13,-7 14,-4 Q15,0 10,0" stroke="#3D1F0B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         </g>
       </svg>

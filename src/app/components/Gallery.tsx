@@ -49,7 +49,7 @@ export default function Gallery({
 
         <div className="text-center mt-12">
           <a
-            href="https://instagram.com/ibkcrotiquestoreng"
+            href="https://instagram.com/crotiqueng"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-deep text-cream px-8 py-4 rounded-full text-lg font-medium hover:bg-burnt transition-colors"

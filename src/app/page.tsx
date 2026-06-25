@@ -203,7 +203,7 @@ export default function Home() {
                 className="inline-flex items-center justify-center gap-3 bg-deep text-cream px-8 py-4 rounded-full text-lg font-semibold hover:bg-burnt transition-colors"
               >
                 <InstagramIcon />
-                <span>@ibkcrotiquestoreng</span>
+                <span>ibkcrotiquestoreng</span>
               </a>
               <a
                 href="https://www.instagram.com/crotiqueng/"
@@ -212,7 +212,7 @@ export default function Home() {
                 className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#833AB4] via-[#E1306C] to-[#F77737] text-white px-8 py-4 rounded-full text-lg font-semibold hover:opacity-90 transition-opacity"
               >
                 <InstagramIcon />
-                <span>@crotiqueng</span>
+                <span>crotiqueng</span>
               </a>
             </div>
           </div>
@@ -275,20 +275,28 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://www.instagram.com/crotiqueng/"
+              href="/collections"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-pink text-deep px-8 py-4 rounded-full text-lg font-medium hover:bg-pink/80 transition-colors"
             >
-              Shop @crotiqueng
+              Shop now
             </a>
             <a
-              href="https://wa.me/?text=Hi%20Crotique%20Store!%20I%27d%20like%20to%20place%20an%20order"
+              href="https://wa.me/2348164864260?text=Hi%20Crotique%20Store!%20I%27d%20like%20to%20place%20an%20order"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 border-2 border-cream/40 text-cream px-8 py-4 rounded-full text-lg font-medium hover:bg-cream/10 transition-colors"
             >
               Message on WhatsApp
+            </a>
+            <a
+              href="https://ig.me/m/crotiqueng?text=Hi%20Crotique"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 border-2 border-cream/40 text-cream px-8 py-4 rounded-full text-lg font-medium hover:bg-cream/10 transition-colors"
+            >
+              Send us a DM
             </a>
           </div>
         </div>

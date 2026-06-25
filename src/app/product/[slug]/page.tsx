@@ -4,7 +4,7 @@ import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import ProductImages from "../../components/ProductImages";
 import ProductDetails from "../../components/ProductDetails";
-import { PRODUCTS } from "../../data/products";
+import { PRODUCTS, formatPrice } from "../../data/products";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -15,19 +15,22 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
     const product = PRODUCTS.find((p) => p.slug === slug);
     if (!product) return { title: "Product Not Found" };
     const imageUrl = `https://crotique-store.vercel.app${product.images[0]}`;
+    const priceInUsd = formatPrice(product.priceNGN, "USD");
+    const previewDescription = `Price in USD: ${priceInUsd}\n${product.description}`;
+
     return {
       title: `${product.name} | Crotique Store`,
-      description: product.description,
+      description: previewDescription,
       openGraph: {
         title: `${product.name} | Crotique Store`,
-        description: product.description,
+        description: previewDescription,
         images: [{ url: imageUrl, width: 800, height: 1000, alt: product.name }],
         type: "website",
       },
       twitter: {
         card: "summary_large_image",
         title: product.name,
-        description: product.description,
+        description: previewDescription,
         images: [imageUrl],
       },
     };

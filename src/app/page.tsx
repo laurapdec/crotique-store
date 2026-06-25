@@ -19,7 +19,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 bg-orange/10 text-orange px-4 py-1.5 rounded-full text-sm font-medium mb-6">
+              <div className="inline-flex items-center gap-2 bg-white text-naija px-4 py-1.5 rounded-full text-sm font-semibold mb-6 border border-naija/20">
                 <span>🇳🇬</span>
                 <span>From Nigeria to the World</span>
                 <span>🌍</span>
@@ -58,7 +58,7 @@ export default function Home() {
                   href="https://www.instagram.com/crotiqueng/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center border-2 border-pink text-pink px-8 py-4 rounded-full text-lg font-medium hover:bg-pink hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center border-2 bg-pink border-pink text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-pink hover:text-white transition-colors"
                 >
                   DM to Order
                 </a>
@@ -127,7 +127,7 @@ export default function Home() {
             <div>
               <div className="text-2xl mb-1">🌍</div>
               <div className="font-semibold">Ships Worldwide</div>
-              <div className="text-sm text-cream/70">Nigeria to the world</div>
+              <div className="text-sm text-cream/70 font-medium">🇳🇬 Nigeria to the world</div>
             </div>
             <div>
               <div className="text-2xl mb-1">💬</div>
@@ -177,10 +177,10 @@ export default function Home() {
       <YarnDivider />
 
       {/* About Section */}
-      <section id="about" className="py-20 sm:py-28">
+      <section id="about" className="py-20 sm:py-28" style={{ backgroundColor: "#C4956A" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold text-orange">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white">
               About Crotique Store
             </h2>
             <p className="mt-6 text-lg text-foreground/85 leading-relaxed">
@@ -195,24 +195,24 @@ export default function Home() {
               should tell a story. Your story, our heritage, one stitch at a
               time.
             </p>
-            <div className="mt-10 flex flex-col sm:flex-row justify-center gap-6">
+            <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
               <a
                 href="https://instagram.com/ibkcrotiquestoreng"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-orange hover:text-burnt transition-colors text-lg font-medium"
+                className="inline-flex items-center justify-center gap-3 bg-deep text-cream px-8 py-4 rounded-full text-lg font-semibold hover:bg-burnt transition-colors"
               >
                 <InstagramIcon />
-                <span>ibkcrotiquestoreng</span>
+                <span>@ibkcrotiquestoreng</span>
               </a>
               <a
                 href="https://www.instagram.com/crotiqueng/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-pink hover:text-warm transition-colors text-lg font-medium"
+                className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#833AB4] via-[#E1306C] to-[#F77737] text-white px-8 py-4 rounded-full text-lg font-semibold hover:opacity-90 transition-opacity"
               >
                 <InstagramIcon />
-                <span>crotiqueng</span>
+                <span>@crotiqueng</span>
               </a>
             </div>
           </div>
@@ -220,13 +220,13 @@ export default function Home() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-20 sm:py-28 bg-peach/40">
+      <section id="how-it-works" className="py-20 sm:py-28" style={{ backgroundColor: "#8B6340" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-orange">
+            <h2 className="text-3xl sm:text-4xl font-bold text-cream">
               How to Order
             </h2>
-            <p className="mt-4 text-lg text-foreground/80">
+            <p className="mt-4 text-lg text-cream/80">
               Getting your custom piece is easy
             </p>
           </div>
@@ -254,6 +254,13 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Nigerian flag stripe */}
+      <div className="flex h-3">
+        <div className="flex-1 bg-naija" />
+        <div className="flex-1 bg-white" />
+        <div className="flex-1 bg-naija" />
+      </div>
 
       {/* CTA Section */}
       <section className="bg-deep text-cream py-20">
@@ -303,13 +310,13 @@ function StepCard({
 }) {
   return (
     <div className="text-center">
-      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-deep text-cream rounded-full flex items-center justify-center text-lg sm:text-xl font-bold mx-auto">
+      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-cream text-deep rounded-full flex items-center justify-center text-lg sm:text-xl font-bold mx-auto">
         {step}
       </div>
-      <h3 className="mt-3 text-base sm:text-lg font-bold text-deep">
+      <h3 className="mt-3 text-base sm:text-lg font-bold text-cream">
         {title}
       </h3>
-      <p className="mt-1 text-sm sm:text-base text-foreground/80">
+      <p className="mt-1 text-sm sm:text-base text-cream/80">
         {description}
       </p>
     </div>

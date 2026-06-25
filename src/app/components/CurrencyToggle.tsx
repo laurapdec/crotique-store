@@ -34,7 +34,7 @@ export function CurrencyToggleButton() {
     <button
       onClick={toggle}
       style={{ cursor: "pointer" }}
-      className="text-sm font-medium border border-foreground/20 px-3 py-1 rounded-full hover:border-orange transition-colors"
+      className="text-sm font-medium border border-deep px-3 py-1 rounded-full hover:border-white hover:text-white transition-colors"
     >
       {currency === "NGN" ? "₦ NGN" : "$ USD"}
     </button>

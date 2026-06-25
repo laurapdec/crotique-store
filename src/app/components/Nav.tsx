@@ -8,28 +8,28 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-orange/20">
+    <nav className="sticky top-0 z-50 bg-orange backdrop-blur-md border-b border-orange/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2">
             <span className="text-2xl">🧶</span>
-            <span className="text-xl font-bold text-orange tracking-tight">
+            <span className="text-xl font-bold text-deep/70 tracking-tight">
               Crotique Store
             </span>
           </Link>
 
           {/* Desktop nav */}
           <div className="hidden sm:flex items-center gap-8 text-sm font-medium text-foreground/85">
-            <Link href="/" className="hover:text-orange transition-colors">
+            <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
-            <a href="/#about" className="hover:text-orange transition-colors">
+            <a href="/#about" className="hover:text-white transition-colors">
               About Us
             </a>
             <CurrencyToggleButton />
             <Link
               href="/collections"
-              className="bg-orange text-deep px-4 py-2 rounded-full hover:bg-burnt hover:text-cream transition-colors"
+              className="bg-deep text-cream px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-burnt hover:text-deep transition-colors tracking-wide uppercase"
             >
               Shop Now
             </Link>
@@ -39,7 +39,7 @@ export default function Nav() {
           <div className="flex sm:hidden items-center gap-3">
             <Link
               href="/collections"
-              className="bg-orange text-deep px-4 py-2 rounded-full text-sm font-medium hover:bg-burnt hover:text-cream transition-colors"
+              className="bg-deep text-cream px-5 py-2 rounded-full text-sm font-semibold hover:bg-burnt transition-colors tracking-wide uppercase"
             >
               Shop Now
             </Link>

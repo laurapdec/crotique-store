@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
         <div className="mt-8 pt-8 border-t border-cream/10 text-center text-sm text-cream/40">
           <p>&copy; {new Date().getFullYear()} Crotique Store. All rights reserved.</p>
-          <p className="mt-1">Handcrafted with love in Nigeria 🇳🇬🧶</p>
+          <p className="mt-1 text-naija">Handcrafted with love in Nigeria 🇳🇬🧶</p>
         </div>
       </div>
     </footer>

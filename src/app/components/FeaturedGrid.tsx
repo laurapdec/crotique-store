@@ -29,7 +29,7 @@ export default function FeaturedGrid({ products }: { products: Product[] }) {
             <h3 className="font-medium text-deep group-hover:text-orange transition-colors text-sm sm:text-base">
               {product.name}
             </h3>
-            <p className="text-orange font-semibold text-sm mt-0.5">
+            <p className="text-naija font-semibold text-sm mt-0.5">
               {formatPrice(product.priceNGN, currency)}
             </p>
           </div>

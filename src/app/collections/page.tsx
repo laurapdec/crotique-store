@@ -20,7 +20,7 @@ export default function CollectionsPage() {
       <Nav />
 
       {/* Page header */}
-      <section className="bg-deep text-cream py-12 sm:py-16">
+      <section className="bg-orange text-cream py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl sm:text-5xl font-bold">Shop</h1>
           <p className="mt-4 text-lg text-cream/70 max-w-2xl mx-auto">
@@ -47,6 +47,13 @@ export default function CollectionsPage() {
         "/p_DSE5snZCArf_(0).mp4",
         "/p_DZDF_SQIXyN_(0).mp4",
       ]} />
+
+      {/* Nigerian flag stripe */}
+      <div className="flex h-3">
+        <div className="flex-1 bg-naija" />
+        <div className="flex-1 bg-white" />
+        <div className="flex-1 bg-naija" />
+      </div>
 
       <Footer />
     </div>

@@ -21,10 +21,16 @@ export default function YarnDivider() {
   }, []);
 
   const hookX = Math.min(progress * 1000, 980);
-
-  // Fewer, wider waves (8 instead of 20)
   const waves = 8;
   const waveWidth = 1000 / waves;
+
+  function wavePath(amplitude: number, phase: number) {
+    return `M0,24 ${Array.from({ length: waves }, (_, i) => {
+      const x = i * waveWidth;
+      const flip = (i + phase) % 2 === 0;
+      return `C${x + waveWidth * 0.25},${flip ? 24 - amplitude : 24 + amplitude} ${x + waveWidth * 0.75},${flip ? 24 + amplitude : 24 - amplitude} ${x + waveWidth},24`;
+    }).join(" ")}`;
+  }
 
   return (
     <div ref={ref} className="relative w-full h-10 sm:h-12 overflow-hidden">
@@ -34,31 +40,46 @@ export default function YarnDivider() {
         preserveAspectRatio="none"
         fill="none"
       >
+        {/* Green strand (top) */}
         <path
-          d={`M0,24 ${Array.from({ length: waves }, (_, i) => {
-            const x = i * waveWidth;
-            return `C${x + waveWidth * 0.25},${i % 2 === 0 ? 6 : 42} ${x + waveWidth * 0.75},${i % 2 === 0 ? 42 : 6} ${x + waveWidth},24`;
-          }).join(" ")}`}
-          stroke="#E8722A"
+          d={wavePath(18, 0)}
+          stroke="#008751"
           strokeWidth="3"
           strokeLinecap="round"
           fill="none"
           strokeDasharray="2500"
           strokeDashoffset={2500 - progress * 2500}
         />
+        {/* White strand (middle) - outline for visibility */}
         <path
-          d={`M0,24 ${Array.from({ length: waves }, (_, i) => {
-            const x = i * waveWidth;
-            return `C${x + waveWidth * 0.25},${i % 2 === 0 ? 36 : 12} ${x + waveWidth * 0.75},${i % 2 === 0 ? 12 : 36} ${x + waveWidth},24`;
-          }).join(" ")}`}
-          stroke="#e67f95"
-          strokeWidth="2"
+          d={wavePath(14, 1)}
+          stroke="#3D1F0B"
+          strokeWidth="4.5"
           strokeLinecap="round"
           fill="none"
-          opacity="0.6"
           strokeDasharray="2500"
-          strokeDashoffset={2500 - progress * 2500 + 150}
+          strokeDashoffset={2500 - progress * 2500 + 80}
         />
+        <path
+          d={wavePath(14, 0.5)}
+          stroke="#ffffff"
+          strokeWidth="3"
+          strokeLinecap="round"
+          fill="none"
+          strokeDasharray="2500"
+          strokeDashoffset={2500 - progress * 2500 + 80}
+        />
+        {/* Green strand (bottom, closer to edge) */}
+        <path
+          d={wavePath(10, 1)}
+          stroke="#008751"
+          strokeWidth="3"
+          strokeLinecap="round"
+          fill="none"
+          strokeDasharray="2500"
+          strokeDashoffset={2500 - progress * 2500 + 160}
+        />
+        {/* Crochet hook */}
         <g transform={`translate(${hookX + 15}, 24) scale(-1,1)`}>
           <line x1="-16" y1="0" x2="10" y2="0" stroke="#3D1F0B" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M10,0 Q16,0 18,-4 Q19,-7 16,-8 Q13,-7 14,-4 Q15,0 10,0" stroke="#3D1F0B" strokeWidth="1.5" fill="none" strokeLinecap="round" />

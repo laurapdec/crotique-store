@@ -6,6 +6,7 @@ export type Product = {
   images: string[];
   category: string;
   collection?: string;
+  order: number;
 };
 
 export const WHATSAPP_NUMBER = "2348164864260";
@@ -28,6 +29,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_C7OOo6rt-7p_(0).jpg", "/p_C7OPVc0twyu_(0).jpg"],
     category: "Dresses",
     collection: "'23",
+    order: 401,
   },
   {
     slug: "r-sweater",
@@ -37,6 +39,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DDjjAOGuqjj(0).jpg", "/p_DDjjAOGuqjj(2).jpg"],
     category: "Tops",
     collection: "'24",
+    order: 302,
   },
   {
     slug: "owu-oge-dress",
@@ -46,6 +49,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQM8TdiiCUv(0).jpg", "/p_DQM8TdiiCUv(1).jpg", "/p_DQM8TdiiCUv(2).jpg", "/p_DQM8TdiiCUv(3).jpg"],
     category: "Dresses",
     collection: "'24",
+    order: 303,
   },
   {
     slug: "bloom-three-piece-set",
@@ -55,6 +59,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQmj8jAjKki(0).jpg", "/p_DQmj8jAjKki(1).jpg", "/p_DQmj8jAjKki(2).jpg", "/p_DQmj8jAjKki(3).jpg"],
     category: "Sets",
     collection: "'24",
+    order: 304,
   },
   {
     slug: "sunset-dress",
@@ -64,6 +69,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DAB9HcRRO9K(0).jpg", "/p_DAB9HcRRO9K(1).jpg"],
     category: "Dresses",
     collection: "'24",
+    order: 305,
   },
   {
     slug: "shirt-lade-polo",
@@ -73,6 +79,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DJCEUleIiRP(0).jpg", "/p_DJCEUleIiRP(4).jpg"],
     category: "Tops",
     collection: "'24",
+    order: 306,
   },
   {
     slug: "zahra-two-piece-set",
@@ -82,6 +89,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQqpPiYDJNF(0).jpg", "/p_DQqpPiYDJNF(1).jpg", "/p_DQqpPiYDJNF(2).jpg", "/p_DQqpPiYDJNF(3).jpg"],
     category: "Sets",
     collection: "Hey Laugh",
+    order: 107,
   },
   {
     slug: "clara-set",
@@ -91,6 +99,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_C7OQQbptUeL_(0).jpg","/p_C7OQS-QNdw0_(0).jpg"],
     category: "Sets",
     collection: "'23",
+    order: 408,
   },
   {
     slug: "green-two-piece-set",
@@ -100,6 +109,7 @@ export const PRODUCTS: Product[] = [
     images: [ "/p_C7OWsx0t_Cq_(0).jpg"],
     category: "Sets",
     collection: "'23",
+    order: 409,
   },
   {
     slug: "laila-set",
@@ -109,6 +119,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DNWbSRvo1_o_(0).jpg"],
     category: "Sets",
     collection: "'25",
+    order: 210,
   },
   {
     slug: "lume-set",
@@ -118,6 +129,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQoGkKeDNN_(0).jpg", "/p_DQoGkKeDNN_(1).jpg", "/p_DQoGkKeDNN_(2).jpg"],
     category: "Sets",
     collection: "Hey Laugh",
+    order: 111,
   },
   {
     slug: "desola-dress",
@@ -127,6 +139,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQi5IaJjFYK(0).jpg", "/p_DQi5IaJjFYK(1).jpg", "/p_DQi5IaJjFYK(2).jpg"],
     category: "Tops",
     collection: "'24",
+    order: 312,
   },
   {
     slug: "solae-set",
@@ -136,6 +149,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQtKvRVjASY(0).jpg", "/p_DQtKvRVjASY(1).jpg", "/p_DQtKvRVjASY(2).jpg", "/p_DQtKvRVjASY(3).jpg"],
     category: "Sets",
     collection: "Hey Laugh",
+    order: 113,
   },
   {
     slug: "oge-owu-dress",
@@ -145,6 +159,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQxbFx1jFcO(0).jpg", "/p_DQxbFx1jFcO(1).jpg", "/p_DQxbFx1jFcO(2).jpg", "/p_DQxbFx1jFcO(3).jpg"],
     category: "Dresses",
     collection: "Hey Laugh",
+    order: 114,
   },
   {
     slug: "zaza-shirt",
@@ -154,6 +169,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQ7V0J0jk_K(0).jpg", "/p_DQ7V0J0jk_K(3).jpg", "/p_DZBAUJkDhWd(1).jpg", "/p_DZBAUJkDhWd(2).jpg"],
     category: "Tops",
     collection: "Hey Laugh",
+    order: 115,
   },
   {
     slug: "yari-jacket",
@@ -163,6 +179,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQ7VBOxDl7c(1).jpg", "/p_DQ7VBOxDl7c(3).jpg", "/p_DQ7VBOxDl7c(4).jpg"],
     category: "Tops",
     collection: "Hey Laugh",
+    order: 116,
   },
   {
     slug: "lade-sweatshirt",
@@ -172,6 +189,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DQ7VBOxDl7c(2).jpg", "/p_DQ7VBOxDl7c(5).jpg", "/p_DQ7VBOxDl7c(4).jpg"],
     category: "Tops",
     collection: "Hey Laugh",
+    order: 117,
   },
   {
     slug: "amfani-bag",
@@ -181,6 +199,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DZNLkihCCWC(0).jpg", "/p_DZNLkihCCWC(1).jpg", "/p_DZNLkihCCWC(2).jpg"],
     category: "Bags",
     collection: "'24",
+    order: 318,
   },
   {
     slug: "dundun-bag",
@@ -190,6 +209,7 @@ export const PRODUCTS: Product[] = [
     images: [ "/p_C_5atiXANoV(2).jpg", "/p_C_5atiXANoV(1).jpg"],
     category: "Bags",
     collection: "'24",
+    order: 319,
   },
   {
     slug: "Abeke",
@@ -199,6 +219,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DNWxIeQo006(1).jpg", "/p_DNWxIeQo006(3).jpg"],
     category: "Sets",
     collection: "'24",
+    order: 320,
   },
   {
     slug: "Cynt",
@@ -208,6 +229,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_C4s7uaUt6aZ(0).jpg", "/p_C4s7uaUt6aZ(1).jpg"],
     category: "Accessories",
     collection: "'24",
+    order: 321,
   },
   {
     slug: "Fila-cap",
@@ -217,6 +239,7 @@ export const PRODUCTS: Product[] = [
     images: ["/p_DJi5vpboS1M(0).jpg", "/p_DJi5vpboS1M(1).jpg"],
     category: "Accessories",
     collection: "'24",
+    order: 322,
   },
 ];
 

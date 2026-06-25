@@ -72,7 +72,7 @@ export default function Nav() {
       {/* Mobile dropdown */}
       {menuOpen && (
         <div className="sm:hidden border-t border-orange/10 bg-background/95 backdrop-blur-md">
-          <div className="flex flex-col px-4 py-4 gap-4 text-base font-medium text-foreground/85">
+          <div className="flex flex-col px-4 py-4 gap-3 text-base font-medium text-foreground/85">
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
@@ -87,22 +87,19 @@ export default function Nav() {
             >
               About Us
             </a>
-            <a
-              href="https://instagram.com/ibkcrotiquestoreng"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-orange hover:text-burnt transition-colors"
+            <div className="flex items-center justify-between rounded-full border border-foreground/10 bg-cream/70 px-4 py-3">
+              <span className="text-sm font-semibold uppercase tracking-wide text-deep/80">
+                Currency
+              </span>
+              <CurrencyToggleButton />
+            </div>
+            <Link
+              href="/collections"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex items-center justify-center bg-deep text-cream px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-burnt hover:text-deep transition-colors tracking-wide uppercase"
             >
-              @ibkcrotiquestoreng
-            </a>
-            <a
-              href="https://www.instagram.com/crotiqueng/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-pink hover:text-warm transition-colors"
-            >
-              @crotiqueng
-            </a>
+              Shop Now
+            </Link>
           </div>
         </div>
       )}

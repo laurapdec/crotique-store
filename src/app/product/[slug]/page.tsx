@@ -13,9 +13,23 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   return params.then(({ slug }) => {
     const product = PRODUCTS.find((p) => p.slug === slug);
+    if (!product) return { title: "Product Not Found" };
+    const imageUrl = `https://crotique-store.vercel.app${product.images[0]}`;
     return {
-      title: product ? `${product.name} | Crotique Store` : "Product Not Found",
-      description: product?.description,
+      title: `${product.name} | Crotique Store`,
+      description: product.description,
+      openGraph: {
+        title: `${product.name} | Crotique Store`,
+        description: product.description,
+        images: [{ url: imageUrl, width: 800, height: 1000, alt: product.name }],
+        type: "website",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: product.name,
+        description: product.description,
+        images: [imageUrl],
+      },
     };
   });
 }

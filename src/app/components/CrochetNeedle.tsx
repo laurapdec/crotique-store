@@ -3,16 +3,27 @@
 import { useEffect, useRef, useState } from "react";
 
 export default function YarnDivider() {
-  const ref = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const greenRef1 = useRef<SVGPathElement>(null);
+  const whiteRef = useRef<SVGPathElement>(null);
+  const greenRef2 = useRef<SVGPathElement>(null);
   const [progress, setProgress] = useState(0);
+  const [pathLength, setPathLength] = useState(2500);
+
+  useEffect(() => {
+    if (whiteRef.current) {
+      setPathLength(whiteRef.current.getTotalLength());
+    }
+  }, []);
 
   useEffect(() => {
     function handleScroll() {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0) {
-        setProgress(scrollTop / docHeight);
-      }
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      const p = Math.min(Math.max((viewH - rect.top) / (viewH + rect.height), 0), 1);
+      setProgress(p);
     }
 
     handleScroll();
@@ -20,70 +31,95 @@ export default function YarnDivider() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const hookX = Math.min(progress * 1000, 980);
-  const waves = 8;
-  const waveWidth = 1000 / waves;
+  const dashOffset = pathLength - progress * pathLength;
+  const drawn = Math.min(progress * pathLength, pathLength);
 
-  function wavePath(amplitude: number, phase: number) {
-    return `M0,24 ${Array.from({ length: waves }, (_, i) => {
-      const x = i * waveWidth;
-      const flip = (i + phase) % 2 === 0;
-      return `C${x + waveWidth * 0.25},${flip ? 24 - amplitude : 24 + amplitude} ${x + waveWidth * 0.75},${flip ? 24 + amplitude : 24 - amplitude} ${x + waveWidth},24`;
-    }).join(" ")}`;
+  const pts = 200;
+  const freq = Math.PI * 8;
+  const amp = 14;
+
+  function buildPath(yFn: (t: number) => number) {
+    const segs: string[] = [];
+    for (let i = 0; i <= pts; i++) {
+      const t = i / pts;
+      const x = t * 1000;
+      const y = yFn(t);
+      segs.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    return segs.join(" ");
   }
 
+  // Green top: sin(x)
+  const green1Path = buildPath((t) => 24 + Math.sin(t * freq) * amp);
+  // Green bottom: sin(-x) = -sin(x)
+  const green2Path = buildPath((t) => 24 - Math.sin(t * freq) * amp);
+  // White: sin(2x) / 4 — double frequency, quarter amplitude
+  const whitePath = buildPath((t) => 24 + Math.sin(t * freq * 2) * (amp / 4));
+
+  function getNeedleTransform(ref: React.RefObject<SVGPathElement | null>) {
+    if (!ref.current || progress <= 0.01) return null;
+    const pt = ref.current.getPointAtLength(drawn);
+    const pt2 = ref.current.getPointAtLength(Math.max(drawn - 1, 0));
+    const angle = Math.atan2(pt.y - pt2.y, pt.x - pt2.x) * (180 / Math.PI);
+    return `translate(${pt.x}, ${pt.y}) rotate(${angle + 180})`;
+  }
+
+  const transforms = [
+    getNeedleTransform(greenRef1),
+    getNeedleTransform(whiteRef),
+    getNeedleTransform(greenRef2),
+  ];
+
   return (
-    <div ref={ref} className="relative w-full h-10 sm:h-12 overflow-hidden">
+    <div ref={containerRef} className="relative w-full h-12 sm:h-14 overflow-hidden">
       <svg
         className="w-full h-full"
         viewBox="0 0 1000 48"
         preserveAspectRatio="none"
         fill="none"
       >
-        {/* Green strand (top) */}
+        {/* Green top: sin(x) */}
         <path
-          d={wavePath(18, 0)}
+          ref={greenRef1}
+          d={green1Path}
           stroke="#008751"
           strokeWidth="3"
           strokeLinecap="round"
           fill="none"
-          strokeDasharray="2500"
-          strokeDashoffset={2500 - progress * 2500}
+          strokeDasharray={pathLength}
+          strokeDashoffset={dashOffset}
         />
-        {/* White strand (middle) - outline for visibility */}
+        {/* White: sin(2x)/4 */}
         <path
-          d={wavePath(14, 1)}
-          stroke="#3D1F0B"
-          strokeWidth="4.5"
-          strokeLinecap="round"
-          fill="none"
-          strokeDasharray="2500"
-          strokeDashoffset={2500 - progress * 2500 + 80}
-        />
-        <path
-          d={wavePath(14, 0.5)}
+          ref={whiteRef}
+          d={whitePath}
           stroke="#ffffff"
           strokeWidth="3"
           strokeLinecap="round"
           fill="none"
-          strokeDasharray="2500"
-          strokeDashoffset={2500 - progress * 2500 + 80}
+          strokeDasharray={pathLength}
+          strokeDashoffset={dashOffset}
         />
-        {/* Green strand (bottom, closer to edge) */}
+        {/* Green bottom: -sin(x) */}
         <path
-          d={wavePath(10, 1)}
+          ref={greenRef2}
+          d={green2Path}
           stroke="#008751"
           strokeWidth="3"
           strokeLinecap="round"
           fill="none"
-          strokeDasharray="2500"
-          strokeDashoffset={2500 - progress * 2500 + 160}
+          strokeDasharray={pathLength}
+          strokeDashoffset={dashOffset}
         />
-        {/* Crochet hook */}
-        <g transform={`translate(${hookX + 15}, 24) scale(-1,1)`}>
-          <line x1="-16" y1="0" x2="10" y2="0" stroke="#3D1F0B" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M10,0 Q16,0 18,-4 Q19,-7 16,-8 Q13,-7 14,-4 Q15,0 10,0" stroke="#3D1F0B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-        </g>
+        {/* Three needles */}
+        {transforms.map((t, idx) =>
+          t && (
+            <g key={idx} transform={t}>
+              <line x1="-18" y1="0" x2="0" y2="0" stroke="#3D1F0B" strokeWidth="2" strokeLinecap="round" />
+              <path d="M0,0 Q4,0 6,-3 Q7,-5 5,-6 Q3,-5 3.5,-3 Q4,0 0,0" stroke="#3D1F0B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+            </g>
+          )
+        )}
       </svg>
     </div>
   );

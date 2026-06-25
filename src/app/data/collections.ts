@@ -6,7 +6,7 @@ export type Collection = {
 
 export const COLLECTIONS: Collection[] = [
   {
-    title: "Orange Fringe Set",
+    title: "Flora Dress",
     description: "Bold orange fringe crochet dress,statement energy",
     images: [
       "/p_C7OOo6rt-7p_(0).jpg",
@@ -14,7 +14,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Color Block Sweater",
+    title: "R-SWEATER",
     description: "Green, orange and pink,a sweater that refuses to whisper",
     images: [
       "/p_DDjjAOGuqjj(0).jpg",
@@ -22,7 +22,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Owu-Oge,Red Fringe Dress",
+    title: "Owu-Oge Dress",
     description: "Red crochet fringe on leather,fearless and unforgettable",
     images: [
       "/p_DQM8TdiiCUv(0).jpg",
@@ -32,7 +32,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Brown Crochet Set",
+    title: "Bloom Three Piece Set",
     description: "Warm brown blazer and shorts with orange flower trim",
     images: [
       "/p_DQmj8jAjKki(0).jpg",
@@ -42,7 +42,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Sunset Dress",
+    title: "Sonita Dress",
     description: "Cream crochet maxi with a pink-to-orange ombré hem",
     images: [
       "/p_DAB9HcRRO9K(0).jpg",
@@ -50,7 +50,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Granny Square Shirt",
+    title: "Shirt Lade Polo",
     description: "Patchwork crochet shirt against terracotta walls",
     images: [
       "/p_DJCEUleIiRP(0).jpg",
@@ -58,8 +58,8 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Red Granny Square Top",
-    description: "Red crochet granny squares with floral detail",
+    title: "Zahra Two Piece Set ",
+    description: "Red crochet squares with Floral detail",
     images: [
       "/p_DQqpPiYDJNF(0).jpg",
       "/p_DQqpPiYDJNF(1).jpg",
@@ -68,16 +68,28 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Crochet Cropped Combo",
+    title: "Flora Set",
     description: "Fresh cropped sets and two-piece combos in vibrant colors",
     images: [
-      "/p_C7OQQbptUeL_(0).jpg",
+      "/p_C7OQQbptUeL_(0).jpg"
+    ],
+  },
+  {
+    title: "Flora Set3",
+    description: "Fresh cropped sets and two-piece combos in vibrant colors",
+    images: [
       "/p_C7OWsx0t_Cq_(0).jpg",
+    ],
+  },
+  {
+    title: "Flora Set 2",
+    description: "Fresh cropped sets and two-piece combos in vibrant colors",
+    images: [
       "/p_DNWbSRvo1_o_(0).jpg",
     ],
   },
   {
-    title: "Cream Wrap",
+    title: "Desola Dress Live",
     description: "Soft, open-stitch crochet wrap,effortless warmth",
     images: [
       "/p_DQi5IaJjFYK(0).jpg",
@@ -86,7 +98,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Bloom,Where Honey Meets Bloom",
+    title: "Solaé Set",
     description: "Sweet. Grounded. Softness without losing strength.",
     images: [
       "/p_DQtKvRVjASY(0).jpg",
@@ -96,7 +108,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Crochet Dresses",
+    title: "Oge-Owu Dress",
     description: "Stunning handmade crochet dresses for every occasion",
     images: [
       "/p_DQxbFx1jFcO(0).jpg",
@@ -106,7 +118,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Green Wave Jacket",
+    title: "Zaza Shirt",
     description: "Bold zigzag crochet jacket,electric green statement",
     images: [
       "/p_DQ7V0J0jk_K(0).jpg",
@@ -116,7 +128,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Blue Bralette Set",
+    title: "Lumé Set",
     description: "Crochet bralette top and blue beret,cool summer vibes",
     images: [
       "/p_DQoGkKeDNN_(0).jpg",
@@ -125,14 +137,22 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "Crochet Tops",
+    title: "Yari Jacket",
     description: "Purple cardigan, blue freeform,bold color and texture",
     images: [
       "/p_DQ7VBOxDl7c(1).jpg",
       "/p_DQ7VBOxDl7c(3).jpg",
       "/p_DQ7VBOxDl7c(4).jpg",
+    ],
+  },
+  {
+    title: "Lade sweatshirt",
+    description: "Purple cardigan, blue freeform,bold color and texture",
+    collection: "Hey Laugh",
+    images: [
       "/p_DQ7VBOxDl7c(2).jpg",
       "/p_DQ7VBOxDl7c(5).jpg",
+      "/p_DQ7VBOxDl7c(4).jpg",
     ],
   },
   {
@@ -147,7 +167,7 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    title: "B&W Jumpsuit",
+    title: "Abeke Set",
     description: "Monochrome striped crochet two-piece,graphic and bold",
     images: [
       "/p_DNWxIeQo006(1).jpg",

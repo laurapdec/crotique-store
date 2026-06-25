@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { CurrencyToggleButton } from "./CurrencyToggle";
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -22,35 +23,26 @@ export default function Nav() {
             <Link href="/" className="hover:text-orange transition-colors">
               Home
             </Link>
-            <Link
-              href="/collections"
-              className="hover:text-orange transition-colors"
-            >
-              Collections
-            </Link>
             <a href="/#about" className="hover:text-orange transition-colors">
               About Us
             </a>
-            <a
-              href="https://www.instagram.com/crotiqueng/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <CurrencyToggleButton />
+            <Link
+              href="/collections"
               className="bg-orange text-deep px-4 py-2 rounded-full hover:bg-burnt hover:text-cream transition-colors"
             >
               Shop Now
-            </a>
+            </Link>
           </div>
 
           {/* Mobile: Shop Now + hamburger */}
           <div className="flex sm:hidden items-center gap-3">
-            <a
-              href="https://www.instagram.com/crotiqueng/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/collections"
               className="bg-orange text-deep px-4 py-2 rounded-full text-sm font-medium hover:bg-burnt hover:text-cream transition-colors"
             >
               Shop Now
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
@@ -87,13 +79,6 @@ export default function Nav() {
               className="hover:text-orange transition-colors"
             >
               Home
-            </Link>
-            <Link
-              href="/collections"
-              onClick={() => setMenuOpen(false)}
-              className="hover:text-orange transition-colors"
-            >
-              Collections
             </Link>
             <a
               href="/#about"

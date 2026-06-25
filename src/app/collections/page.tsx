@@ -1,15 +1,17 @@
+import Link from "next/link";
 import Nav from "../components/Nav";
-import Gallery from "../components/Gallery";
+import Footer from "../components/Footer";
 import Reels from "../components/Reels";
 import YarnDivider from "../components/CrochetNeedle";
 import Carousel from "../components/Carousel";
-import Footer from "../components/Footer";
-import { COLLECTIONS, HEY_LAUGH, VIDEOS } from "../data/collections";
+import { HEY_LAUGH } from "../data/products";
+import { PRODUCTS, CATEGORIES } from "../data/products";
+import ShopGrid from "../components/ShopGrid";
 
 export const metadata = {
-  title: "Collections | Crotique Store",
+  title: "Shop | Crotique Store",
   description:
-    "Browse all Crotique Store collections. Handcrafted Afrocentric crochet wears, bags, and accessories.",
+    "Browse all Crotique Store products. Handcrafted Afrocentric crochet wears, bags, and accessories.",
 };
 
 export default function CollectionsPage() {
@@ -18,15 +20,18 @@ export default function CollectionsPage() {
       <Nav />
 
       {/* Page header */}
-      <section className="bg-orange text-white py-12 sm:py-16">
+      <section className="bg-deep text-cream py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl sm:text-5xl font-bold">All Collections</h1>
-          <p className="mt-4 text-lg text-white/70 max-w-2xl mx-auto">
-            Every piece we&apos;ve created. Browse by collection or see
-            everything at once
+          <h1 className="text-3xl sm:text-5xl font-bold">Shop</h1>
+          <p className="mt-4 text-lg text-cream/70 max-w-2xl mx-auto">
+            Every piece is handcrafted and made to order
           </p>
         </div>
       </section>
+
+      <ShopGrid products={PRODUCTS} categories={CATEGORIES} />
+
+      <YarnDivider />
 
       <Carousel
         images={HEY_LAUGH.images}
@@ -34,16 +39,16 @@ export default function CollectionsPage() {
         description={HEY_LAUGH.description}
       />
 
-      <Gallery collections={COLLECTIONS} />
-
       <YarnDivider />
 
-      <div id="reels">
-        <Reels videos={VIDEOS} />
-      </div>
+      <Reels videos={[
+        "/p_DQ3fdo3gEVP_(0).mp4",
+        "/p_DQtTOVAgFdu_(0).mp4",
+        "/p_DSE5snZCArf_(0).mp4",
+        "/p_DZDF_SQIXyN_(0).mp4",
+      ]} />
 
       <Footer />
     </div>
   );
 }
-

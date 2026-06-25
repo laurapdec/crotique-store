@@ -21,20 +21,12 @@ export default function Footer() {
             <Link href="/" className="hover:text-orange transition-colors">
               Home
             </Link>
-            <Link href="/collections" className="hover:text-orange transition-colors">
-              Collections
-            </Link>
             <a href="/#about" className="hover:text-orange transition-colors">
               About Us
             </a>
-            <a
-              href="https://www.instagram.com/crotiqueng/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-orange hover:text-burnt transition-colors"
-            >
+            <Link href="/collections" className="text-orange hover:text-burnt transition-colors">
               Shop Now
-            </a>
+            </Link>
           </div>
           <div className="flex items-center gap-4">
             <a

@@ -3,10 +3,11 @@ import Link from "next/link";
 import Nav from "./components/Nav";
 import YarnDivider from "./components/CrochetNeedle";
 import Reels from "./components/Reels";
-import HighlightsGrid from "./components/HighlightsGrid";
 import Carousel from "./components/Carousel";
+import FeaturedGrid from "./components/FeaturedGrid";
 import Footer from "./components/Footer";
-import { HIGHLIGHTS, HEY_LAUGH, VIDEOS } from "./data/collections";
+import { HEY_LAUGH, VIDEOS } from "./data/products";
+import { PRODUCTS } from "./data/products";
 
 export default function Home() {
   return (
@@ -40,7 +41,7 @@ export default function Home() {
                   Crochet Wears
                 </span>
                 <span className="bg-pink/20 text-pink px-3 py-1 rounded-full">
-                  Crochet Bags
+                  Amfani Bag 
                 </span>
                 <span className="bg-orange/15 text-orange px-3 py-1 rounded-full">
                   Custom Orders
@@ -69,7 +70,7 @@ export default function Home() {
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
                   <Image
                     src="/p_C7OOo6rt-7p_(0).jpg"
-                    alt="Orange fringe crochet dress"
+                    alt="Orange fringe dress"
                     fill
                     className="object-cover"
                     priority
@@ -137,24 +138,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Curated Highlights */}
+      {/* Featured Products */}
       <section className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl font-bold text-orange">
-              Highlights
+              Featured
             </h2>
             <p className="mt-3 text-base sm:text-lg text-foreground/80">
               A curated look at some of our favourite pieces
             </p>
           </div>
-          <HighlightsGrid images={HIGHLIGHTS} />
+          <FeaturedGrid products={PRODUCTS.slice(0, 8)} />
           <div className="text-center mt-10">
             <Link
               href="/collections"
               className="inline-flex items-center gap-2 bg-deep text-cream px-8 py-4 rounded-full text-lg font-medium hover:bg-burnt transition-colors"
             >
-              <span>View All Collections</span>
+              <span>View All Products</span>
               <span>→</span>
             </Link>
           </div>
